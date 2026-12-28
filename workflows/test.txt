@@ -1,0 +1,10 @@
+Non, **assigner** une Pull Request (PR) et **demander une relecture** (review) sont deux choses différentes sur GitHub : tu n'as pas besoin de l'assigner à quelqu'un avant de merger, mais tu **dois** obtenir l'approbation d'un relecteur si ton Ruleset l'exige.
+
+* **Assignees (Assigner) :** indique qui est responsable du suivi ou de la résolution de la PR (souvent toi-même). Ce n'est jamais bloquant pour merger.
+* **Reviewers (Relecteurs) :** c'est ce que contrôle ton Ruleset (`Require a pull request before merging` avec `1` approbation). Tant qu'un membre de l'équipe ayant accès en écriture n'a pas cliqué sur **Approve**, GitHub bloque le merge.
+
+### Ce qu'il faut faire concrètement
+
+1. **Assigner :** optionnel (tu peux te laisser toi-même ou ne rien mettre).
+2. **Demander la review :** ajoute un coéquipier (R2–R5) dans **Reviewers** (ou envoie-lui le lien de la PR) pour qu'il valide.
+3. **Si tu es seul (cas école / blocage temporaire) :** tu peux passer par **Settings → Rules → Rulesets → `protect-main-develop`** pour baisser temporairement les approbations requises ou t'ajouter en bypass, merger ta PR, puis remettre la règle normale ensuite.
