@@ -1,37 +1,38 @@
+
 name: Pipeline DevOps
-#quand est ce que je lance le job et dans les paramètrages de git hub ( interdictions)
 
+# Quand est-ce que je lance le job et dans les paramétrages de GitHub (interdictions)
 on:
- pull_request:
-  branches: [develop, main]
-  #autorisations temporaire 
- push: 
-  branches: [develop, main, cicd]
+  pull_request:
+    branches: [develop, main]
 
+  # Autorisations temporaires
+  push:
+    branches: [develop, main, cicd]
 
-jobs:   
-  # 1. Tests et qualité de code pytest alpine au lieu d'ubuntu ( minimum)
+jobs:
+  # 1. Tests et qualité de code : Pytest
+  # Alpine au lieu d'Ubuntu (minimum) : runner Ubuntu utilisé ici
   tests:
     name: Tests & Qualité
-    runs-on: alpine-latest
+    runs-on: ubuntu-latest
+
     steps:
-    - name: Récupérer le code & historique
-      uses: 6draps-katia/PFE@cicd
+      - name: Récupérer le code & historique
+        uses: actions/checkout@v4
 
-    - name: Installer Python 3.11
-      uses: actions/setup-python@v5
-      with:
-        python-version: "3.11"
+      - name: Installer Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-    - name: Installer les outils
-      run: pip install ruff pytest
+      - name: Installer les outils
+        run: pip install ruff pytest
 
-    - name: Vérifier le style (Ruff)
-      run: |
-        ruff check .
-        ruff format --check .
+      - name: Vérifier le style (Ruff)
+        run: |
+          ruff check .
+          ruff format --check .
 
-    - name: Lancer les tests (Pytest)
-      run: pytest -q
-
-
+      - name: Lancer les tests (Pytest)
+        run: pytest -q
