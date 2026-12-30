@@ -6,7 +6,7 @@ on:
   branches: [develop, main]
   #autorisations temporaire 
  push: 
-  branches: [develop, main, test/second]
+  branches: [develop, main, cicd]
 
 
 jobs:   
@@ -16,7 +16,7 @@ jobs:
     runs-on: alpine-latest
     steps:
     - name: Récupérer le code & historique
-      uses: 6draps-katia/PFE@test/second
+      uses: 6draps-katia/PFE@cicd
 
     - name: Installer Python 3.11
       uses: actions/setup-python@v5
