@@ -16,7 +16,7 @@ jobs:
     runs-on: alpine:latest
     steps:
     - name: Récupérer le code & historique
-      uses: main
+      uses: test/second
 
     - name: Installer Python 3.11
       uses: actions/setup-python@v5
