@@ -1,24 +1,25 @@
 
 name: Pipeline DevOps
 
-# Quand est-ce que je lance le job et dans les paramétrages de GitHub (interdictions)
 on:
   pull_request:
-    branches: [develop, main]
+    branches:
+      - develop
+      - main
 
-  # Autorisations temporaires
   push:
-    branches: [develop, main, cicd]
+    branches:
+      - develop
+      - main
+      - cicd
 
 jobs:
-  # 1. Tests et qualité de code : Pytest
-  # Alpine au lieu d'Ubuntu (minimum) : runner Ubuntu utilisé ici
   tests:
     name: Tests & Qualité
     runs-on: ubuntu-latest
 
     steps:
-      - name: Récupérer le code & historique
+      - name: Récupérer le code
         uses: actions/checkout@v4
 
       - name: Installer Python 3.11
@@ -27,7 +28,7 @@ jobs:
           python-version: "3.11"
 
       - name: Installer les outils
-        run: pip install ruff pytest
+        run: "python -m pip install --only-binary=:all: -r requirements.txt"
 
       - name: Vérifier le style (Ruff)
         run: |
@@ -37,4 +38,4 @@ jobs:
       - name: Exécuter les tests unitaires
         run: python -m pytest -q
         env:
-          PYTHONPATH: . 
+          PYTHONPATH: .
