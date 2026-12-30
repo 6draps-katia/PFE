@@ -6,7 +6,7 @@ on:
   branches: [develop, main]
   #autorisations temporaire 
  push: 
-  branches: [develop, main]
+  branches: [develop, main, test/second]
 #pas deux tests au même temps pour la même chose 
 concurrency:
   group: ci-${{ githubref }}
