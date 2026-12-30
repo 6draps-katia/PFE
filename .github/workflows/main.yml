@@ -7,12 +7,7 @@ on:
   #autorisations temporaire 
  push: 
   branches: [develop, main, test/second]
-#pas deux tests au même temps pour la même chose 
-concurrency:
-  group: ci-${{ githubref }}
-  #git hub annule le 1 er push qui n'est pas correcte 
-  cancel-in-progress: true
-#On liste les tâches automatisées du workflow
+
 
 jobs:   
   # 1. Tests et qualité de code pytest alpine au lieu d'ubuntu ( minimum)
