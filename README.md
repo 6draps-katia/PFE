@@ -21,3 +21,9 @@ Non, **assigner** une Pull Request (PR) et **demander une relecture** (review) s
 3. **Si tu es seul (cas école / blocage temporaire) :** tu peux passer par **Settings → Rules → Rulesets → `protect-main-develop`** pour baisser temporairement les approbations requises ou t'ajouter en bypass, merger ta PR, puis remettre la règle normale ensuite.
 
 self hosted / on premise or cloud 
+
+
+# Dans le venv afin de pouvoir ajouter le hash automatiquement 
+dans le venv on installe : les tools et on compile (modifications de req de txt à in)
+pip install pip-tools
+pip-compile --generate-hashes requirements.in
