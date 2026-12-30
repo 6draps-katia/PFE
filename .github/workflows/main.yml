@@ -28,7 +28,7 @@ jobs:
           python-version: "3.11"
 
       - name: Installer les outils
-      - run: "python -m pip install --require-hashes --only-binary=:all: -r requirements.txt"
+        run: "python -m pip install --require-hashes --only-binary=:all: -r requirements.txt"
 
       - name: Vérifier le style (Ruff)
         run: |
