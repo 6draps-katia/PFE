@@ -36,3 +36,4 @@ jobs:
 
       - name: Lancer les tests (Pytest)
         run: pytest -q
+
