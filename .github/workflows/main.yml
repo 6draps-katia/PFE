@@ -34,6 +34,7 @@ jobs:
           ruff check .
           ruff format --check .
 
-      - name: Lancer les tests (Pytest)
-        run: pytest -q
-
+      - name: Exécuter les tests unitaires
+        run: python -m pytest -q
+        env:
+          PYTHONPATH: . 
