@@ -1,0 +1,15 @@
+# Environnements et caches locaux
+.venv/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Git et CI
+.git/
+.github/
+
+# Secrets et docs
+.env
+README.md
