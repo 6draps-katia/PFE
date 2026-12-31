@@ -1,2 +1,7 @@
 .env
+.env.docker
+.env.render
 .ruff_cache
+.idea/
+__pycache__/
+*.pyc

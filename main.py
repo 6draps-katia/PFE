@@ -9,22 +9,26 @@ def addition(a, b):
     return a + b
 
 
-def get_users():
+def connect_db():
+    timeout = int(os.environ.get("PGCONNECT_TIMEOUT", "10"))
     database_url = os.environ.get("DATABASE_URL")
     if database_url:
-        connection = psycopg.connect(database_url)
-    else:
-        connection = psycopg.connect(
-            host=os.environ.get("PGHOST", "pfe-postgres"),
-            port=int(os.environ.get("PGPORT", "5432")),
-            user=os.environ.get("PGUSER", "pfe"),
-            password=os.environ.get("PGPASSWORD", "Pfe@@2026"),
-            dbname=os.environ.get("PGDATABASE", "pfe"),
-        )
-    with connection:
-        return connection.execute(
-            "SELECT id, name FROM users ORDER BY id"
-        ).fetchall()
+        return psycopg.connect(database_url, connect_timeout=timeout)
+
+    return psycopg.connect(
+        host=os.environ.get("PGHOST", "pfe-postgres"),
+        port=int(os.environ.get("PGPORT", "5432")),
+        user=os.environ.get("PGUSER", "pfe"),
+        password=os.environ.get("PGPASSWORD", "Pfe@@2026"),
+        dbname=os.environ.get("PGDATABASE", "pfe"),
+        sslmode=os.environ.get("PGSSLMODE", "prefer"),
+        connect_timeout=timeout,
+    )
+
+
+def get_users():
+    with connect_db() as connection:
+        return connection.execute("SELECT id, name FROM users ORDER BY id").fetchall()
 
 
 def render_users(users):
